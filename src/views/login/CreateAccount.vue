@@ -5,10 +5,11 @@
     MDP: <input v-model="data.password" value="1234"></input></br>
     <button  @click="console.log(data)">Display</button>
     <button  @click="save()">TestSave</button>
+    <button  @click="logAsUser(data.name)">Login</button>
 </template>
 <script setup>
 import { ref } from 'vue'
-import { saveUser } from '@/services/user.service';
+import { logAsUser, saveUser } from '@/services/user.service';
 let data= ref({});
 function save(){
     saveUser(data.value);

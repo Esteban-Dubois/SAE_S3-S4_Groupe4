@@ -1,13 +1,13 @@
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
-import CataloguePrestatairesService from '@/services/catalogueprestataires.service'
 
 export const useGlobalStore = defineStore('globalStore', () => {
 
     const username=ref("")
     const role=ref("")
     const mail=ref("")
+    const att=ref({})
     const isLoggedIn=computed(()=>{
         username  && role && mail
     })
@@ -16,6 +16,7 @@ export const useGlobalStore = defineStore('globalStore', () => {
         role=""
         mail=""
     }
+    
 
-  return { logout, getAllPrestataires}
+  return { logout, username, role, mail, isLoggedIn, att}
 })
