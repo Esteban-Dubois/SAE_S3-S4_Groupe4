@@ -12,9 +12,9 @@ export const useGlobalStore = defineStore('globalStore', () => {
         username  && role && mail
     })
     function logout(){
-        username=""
-        role=""
-        mail=""
+        username.value=""
+        role.value=""
+        mail.value=""
     }
     
 
