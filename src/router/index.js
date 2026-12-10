@@ -27,6 +27,11 @@ const routes = [
     component: () => import('@/views/CatalogueArticlesView.vue')
   },
   {
+    path: '/articles/reserver',
+    name: 'reserver_article',
+    component: () => import('@/views/ReserverArticleView.vue')
+  },
+  {
     path: '/user/create',
     name: 'user_create',
     component: () => import('@/views/login/CreateAccount.vue')

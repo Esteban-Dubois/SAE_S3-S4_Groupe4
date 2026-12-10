@@ -12,10 +12,14 @@ let restaurants = [
 ];
 
 const articles = [];
+const typesArticles = [];
+const reservationsArticles = [];
 
 export { 
   stands,
   boutiques,
   restaurants,
-  articles
+  articles,
+  typesArticles,
+  reservationsArticles
  };
