@@ -4,13 +4,14 @@ import { defineStore } from 'pinia'
 
 export const useGlobalStore = defineStore('globalStore', () => {
 
-    const username=ref("")
+    const nickname=ref("")
+    const name=ref("")
     const role=ref("")
     const mail=ref("")
     const att=ref({})
-    const isLoggedIn=computed(()=>{
-        username  && role && mail
-    })
+    const isLoggedIn = computed(() =>
+        !!(nickname.value && role.value && mail.value)
+    )
     function logout(){
         username.value=""
         role.value=""
@@ -18,5 +19,5 @@ export const useGlobalStore = defineStore('globalStore', () => {
     }
     
 
-  return { logout, username, role, mail, isLoggedIn, att}
+  return { logout, nickname, role, mail, isLoggedIn, att}
 })

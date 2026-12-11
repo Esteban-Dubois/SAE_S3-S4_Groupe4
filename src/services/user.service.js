@@ -5,6 +5,7 @@ function saveUser(dico){
     if (!data){
         data={};
         data['user']={};
+        console.log("User.service: Field data created");
     }
     console.log(data);
     if (data['user'].hasOwnProperty(dico['name'])){
@@ -28,11 +29,16 @@ function logAsUser(name){
         data=data['user'][name];
         // à retravailler plus tard pour que ce soit potentiellement plus flexible, pas nécessaire pour le moment
         const store=useGlobalStore();
-        store.att.name=name;
-        //store.role=data['role'];
-        store.att.mail=data['email'];
-        console.log(store.att.mail);
-        console.log("TEST");
+        
+        // Constantes
+        store.name=name;
+        store.role=data['role'];
+        store.nickname=data['nickname'];
+        store.mail=data['email'];
+
+        // variables
+        
+
     }
     
 }
