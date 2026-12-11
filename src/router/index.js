@@ -15,6 +15,11 @@ const routes = [
     path: '/prestataires/supprimer',
     name: 'supprimer_prestataire',
     component: () => import('@/views/SupprimerPrestataireView.vue')
+  },
+  {
+    path: '/map',
+    name: 'map',
+    component: () => import('@/views/ConsulterMapView.vue')
   }
 ]
 
