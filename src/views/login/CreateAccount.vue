@@ -5,7 +5,6 @@
     Role: <select v-model="data.role">
         <option value="admin">Admin</option>
         <option value="client">Client</option>
-        <option value="organisateur">Organisateur</option>
         <option value="prestataire">Prestataire</option>
     </select></br>
     MDP: <input v-model="data.password" value="1234"></input></br>
