@@ -47,6 +47,11 @@ const routes = [
   {
     path: '/articles/supprimer',
     redirect: { name: 'catalogue_articles' }
+  },
+  {
+    path: '/map',
+    name: 'map',
+    component: () => import('@/views/ConsulterMapView.vue')
   }
 ]
 
