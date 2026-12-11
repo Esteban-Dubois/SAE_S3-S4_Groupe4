@@ -29,7 +29,7 @@
 
 <script setup>
 import { useGlobalStore } from './stores/globalStore';
-const store=useGlobalStore();
+const store = useGlobalStore();
 </script>
 
 <style scoped></style>

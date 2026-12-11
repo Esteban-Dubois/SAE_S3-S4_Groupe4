@@ -2,6 +2,8 @@ import {
   stands,
   boutiques,
   restaurants,
+  artistes,
+  evenements,
   articles,
   typesArticles,
   reservationsArticles,
@@ -42,6 +44,30 @@ function creerRestaurant(idstand, nbProduits, allergenes) {
   return { error: 0, data: nouveauRestaurant }
 }
 
+function creerArtiste(idstand, specialite, activites) {
+  const id = trouverDernierID(artistes)
+  const nouvelArtiste = {
+    idstand: idstand,
+    id: id,
+    specialite: specialite,
+    activites: activites
+  }
+  artistes.push(nouvelArtiste)
+  return { error: 0, data: nouvelArtiste }
+}
+
+function creerEvenement(idstand, categorie, emploiDuTemps) {
+  const id = trouverDernierID(evenements)
+  const nouvelEvenement = {
+    idstand: idstand,
+    id: id,
+    categorie: categorie,
+    emploiDuTemps: emploiDuTemps
+  }
+  evenements.push(nouvelEvenement)
+  return { error: 0, data: nouvelEvenement }
+}
+
 function supprimerStand(id) {
   const idNum = Number(id)
   const indexStand = stands.findIndex(stand => stand.id === idNum)
@@ -60,6 +86,16 @@ function supprimerStand(id) {
   const indexRestaurant = restaurants.findIndex(restaurant => restaurant.idstand === idNum)
   if (indexRestaurant !== -1) {
     restaurants.splice(indexRestaurant, 1)
+  }
+
+  const indexArtiste = artistes.findIndex(artiste => artiste.idstand === idNum)
+  if (indexArtiste !== -1) {
+    artistes.splice(indexArtiste, 1)
+  }
+
+  const indexEvenement = evenements.findIndex(evenement => evenement.idstand === idNum)
+  if (indexEvenement !== -1) {
+    evenements.splice(indexEvenement, 1)
   }
 
   return { error: 0, data: idNum }
@@ -92,6 +128,10 @@ function getStandById(id) {
     details = boutiques.find(b => b.idstand === idNum) || null
   } else if (stand.type === 'restauration') {
     details = restaurants.find(r => r.idstand === idNum) || null
+  } else if (stand.type === 'artiste') {
+    details = artistes.find(a => a.idstand === idNum) || null
+  } else if (stand.type === 'evenement') {
+    details = evenements.find(e => e.idstand === idNum) || null
   }
 
   return { error: 0, data: { stand, details } }
@@ -127,6 +167,28 @@ function modifierRestaurant(idstand, nbProduits, allergenes) {
   restaurant.nbProduits = Number(nbProduits)
   restaurant.allergenes = allergenes
   return { error: 0, data: restaurant }
+}
+
+function modifierArtiste(idstand, specialite, activites) {
+  const idNum = Number(idstand)
+  const artiste = artistes.find(a => a.idstand === idNum)
+  if (!artiste) {
+    return { error: 1, data: "Stand artiste introuvable" }
+  }
+  artiste.specialite = specialite
+  artiste.activites = activites
+  return { error: 0, data: artiste }
+}
+
+function modifierEvenement(idstand, categorie, emploiDuTemps) {
+  const idNum = Number(idstand)
+  const evenement = evenements.find(e => e.idstand === idNum)
+  if (!evenement) {
+    return { error: 1, data: "Stand événement introuvable" }
+  }
+  evenement.categorie = categorie
+  evenement.emploiDuTemps = emploiDuTemps
+  return { error: 0, data: evenement }
 }
 
 function getAllArticles() {
@@ -389,16 +451,20 @@ function supprimerArticle(id) {
   return { error: 0, data: true };
 }
 
-export default{
+export default {
   creerStand,
   creerBoutique,
   creerRestaurant,
+  creerArtiste,
+  creerEvenement,
   supprimerStand,
   getAllStands,
   getStandById,
   modifierStand,
   modifierBoutique,
   modifierRestaurant,
+  modifierArtiste,
+  modifierEvenement,
   getAllArticles,
   getAllTypesArticles,
   creerTypeArticle,

@@ -19,6 +19,8 @@
           <option value="" disabled>-- Choisir un type --</option>
           <option value="boutique">Boutique</option>
           <option value="restauration">Restauration</option>
+          <option value="artiste">Artiste</option>
+          <option value="evenement">Événement</option>
         </select>
       </div>
 
@@ -33,6 +35,18 @@
         v-model:allergenes="allergenes"
       />
 
+      <CreerStandArtisteView
+        v-if="type === 'artiste'"
+        v-model:specialite="specialite"
+        v-model:activites="activites"
+      />
+
+      <CreerStandEventView
+        v-if="type === 'evenement'"
+        v-model:categorie="categorie"
+        v-model:emploiDuTemps="emploiDuTemps"
+      />
+
       <button type="submit" v-if="type !== ''">Créer le stand</button>
     </form>
 
@@ -45,6 +59,8 @@ import { ref } from 'vue'
 import { useGererStandStore } from '@/stores/gererstand'
 import CreerStandBoutiqueView from './CreerStandBoutiqueView.vue'
 import CreerStandRestaurationView from './CreerStandRestaurationView.vue'
+import CreerStandArtisteView from './CreerStandArtisteView.vue'
+import CreerStandEventView from './CreerStandEventView.vue'
 
 const store = useGererStandStore()
 
@@ -55,6 +71,10 @@ const type = ref('')
 const nbArticles = ref(0)
 const nbProduits = ref(0)
 const allergenes = ref('')
+const specialite = ref('')
+const activites = ref('')
+const categorie = ref('')
+const emploiDuTemps = ref('')
 
 const message = ref('')
 
@@ -66,6 +86,10 @@ async function validerCreation() {
       await store.creerBoutique(idStand, nbArticles.value)
     } else if (type.value === 'restauration') {
       await store.creerRestaurant(idStand, nbProduits.value, allergenes.value)
+    } else if (type.value === 'artiste') {
+      await store.creerArtiste(idStand, specialite.value, activites.value)
+    } else if (type.value === 'evenement') {
+      await store.creerEvenement(idStand, categorie.value, emploiDuTemps.value)
     }
 
     message.value = `Stand "${nom.value}" (ID : ${idStand}) créé avec succès !`
@@ -76,6 +100,10 @@ async function validerCreation() {
     nbArticles.value = 0
     nbProduits.value = 0
     allergenes.value = ''
+    specialite.value = ''
+    activites.value = ''
+    categorie.value = ''
+    emploiDuTemps.value = ''
   } else {
     message.value = "Erreur lors de la création du stand."
   }

@@ -12,6 +12,14 @@ async function creerRestaurantFromLocalSource(idstand, nbProduits, allergenes) {
     return LocalSource.creerRestaurant(idstand, nbProduits, allergenes);
 }
 
+async function creerArtisteFromLocalSource(idstand, specialite, activites) {
+    return LocalSource.creerArtiste(idstand, specialite, activites);
+}
+
+async function creerEvenementFromLocalSource(idstand, categorie, emploiDuTemps) {
+    return LocalSource.creerEvenement(idstand, categorie, emploiDuTemps);
+}
+
 async function supprimerStandFromLocalSource(id) {
     return LocalSource.supprimerStand(id);
 }
@@ -26,6 +34,14 @@ async function modifierBoutiqueFromLocalSource(idstand, nbArticles) {
 
 async function modifierRestaurantFromLocalSource(idstand, nbProduits, allergenes) {
     return LocalSource.modifierRestaurant(idstand, nbProduits, allergenes);
+}
+
+async function modifierArtisteFromLocalSource(idstand, specialite, activites) {
+    return LocalSource.modifierArtiste(idstand, specialite, activites);
+}
+
+async function modifierEvenementFromLocalSource(idstand, categorie, emploiDuTemps) {
+    return LocalSource.modifierEvenement(idstand, categorie, emploiDuTemps);
 }
 
 async function creerStand(nom, type, desc) {
@@ -54,6 +70,26 @@ async function creerRestaurant(idstand, nbProduits, allergenes) {
         response = await creerRestaurantFromLocalSource(idstand, nbProduits, allergenes);
     } catch (error) {
         response = { error: 1, data: "Erreur lors de la création du restaurant" };
+    }
+    return response;
+}
+
+async function creerArtiste(idstand, specialite, activites) {
+    let response = null;
+    try {
+        response = await creerArtisteFromLocalSource(idstand, specialite, activites);
+    } catch (error) {
+        response = { error: 1, data: "Erreur lors de la création du stand artiste" };
+    }
+    return response;
+}
+
+async function creerEvenement(idstand, categorie, emploiDuTemps) {
+    let response = null;
+    try {
+        response = await creerEvenementFromLocalSource(idstand, categorie, emploiDuTemps);
+    } catch (error) {
+        response = { error: 1, data: "Erreur lors de la création du stand événement" };
     }
     return response;
 }
@@ -98,12 +134,36 @@ async function modifierRestaurant(idstand, nbProduits, allergenes) {
     return response;
 }
 
+async function modifierArtiste(idstand, specialite, activites) {
+    let response = null;
+    try {
+        response = await modifierArtisteFromLocalSource(idstand, specialite, activites);
+    } catch (error) {
+        response = { error: 1, data: "Erreur lors de la modification du stand artiste" };
+    }
+    return response;
+}
+
+async function modifierEvenement(idstand, categorie, emploiDuTemps) {
+    let response = null;
+    try {
+        response = await modifierEvenementFromLocalSource(idstand, categorie, emploiDuTemps);
+    } catch (error) {
+        response = { error: 1, data: "Erreur lors de la modification du stand événement" };
+    }
+    return response;
+}
+
 export default {
     creerStand,
     creerBoutique,
     creerRestaurant,
+    creerArtiste,
+    creerEvenement,
     supprimerStand,
     modifierStand, 
     modifierBoutique, 
-    modifierRestaurant
+    modifierRestaurant,
+    modifierArtiste,
+    modifierEvenement
 }
