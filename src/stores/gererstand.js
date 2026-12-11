@@ -35,6 +35,24 @@ export const useGererStandStore = defineStore('gererstand', () => {
         return response.data
     }
 
+    async function creerArtiste(idstand, specialite, activites) {
+        const response = await GererStandService.creerArtiste(idstand, specialite, activites)
+        if (response.error > 0) {
+            console.log("code erreur : " + response.error + " - message : " + response.data)
+            return null
+        }
+        return response.data
+    }
+
+    async function creerEvenement(idstand, categorie, emploiDuTemps) {
+        const response = await GererStandService.creerEvenement(idstand, categorie, emploiDuTemps)
+        if (response.error > 0) {
+            console.log("code erreur : " + response.error + " - message : " + response.data)
+            return null
+        }
+        return response.data
+    }
+
     async function supprimerStand(idStand) {
         const response = await GererStandService.supprimerStand(idStand)
         if (response.error > 0) {
@@ -71,5 +89,36 @@ export const useGererStandStore = defineStore('gererstand', () => {
         return true
     }
 
-    return { id, creerStand, creerBoutique, creerRestaurant, supprimerStand, modifierStand, modifierBoutique, modifierRestaurant }
+    async function modifierArtiste(idstand, specialite, activites) {
+        const response = await GererStandService.modifierArtiste(idstand, specialite, activites)
+        if (response.error > 0) {
+            console.log("code erreur : " + response.error + " - message : " + response.data)
+            return false
+        }
+        return true
+    }
+
+    async function modifierEvenement(idstand, categorie, emploiDuTemps) {
+        const response = await GererStandService.modifierEvenement(idstand, categorie, emploiDuTemps)
+        if (response.error > 0) {
+            console.log("code erreur : " + response.error + " - message : " + response.data)
+            return false
+        }
+        return true
+    }
+
+    return {
+        id,
+        creerStand,
+        creerBoutique,
+        creerRestaurant,
+        creerArtiste,
+        creerEvenement,
+        supprimerStand,
+        modifierStand,
+        modifierBoutique,
+        modifierRestaurant,
+        modifierArtiste,
+        modifierEvenement
+    }
 })
