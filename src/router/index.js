@@ -20,6 +20,33 @@ const routes = [
     path: '/stand/:id',
     name: 'afficher_stand',
     component: () => import('@/views/afficherstand/AfficherStandView.vue')
+  },
+  {
+    path: '/articles/catalogue',
+    name: 'catalogue_articles',
+    component: () => import('@/views/CatalogueArticlesView.vue')
+  },
+  {
+    path: '/articles/reserver',
+    name: 'reserver_article',
+    component: () => import('@/views/ReserverArticleView.vue')
+  },
+  {
+    path: '/user/create',
+    name: 'user_create',
+    component: () => import('@/views/login/CreateAccount.vue')
+  },
+  {
+    path: '/articles/creer',
+    redirect: { name: 'catalogue_articles' }
+  },
+  {
+    path: '/articles/modifier',
+    redirect: { name: 'catalogue_articles' }
+  },
+  {
+    path: '/articles/supprimer',
+    redirect: { name: 'catalogue_articles' }
   }
 ]
 

@@ -21,6 +21,12 @@ let evenements = [
   { idstand: 4, id: 1, categorie: "Cosplay & Esport", emploiDuTemps: "10h00 - Tournoi Smash Bros | 14h00 - Concours Cosplay | 17h00 - Finale Esport" }
 ];
 
+const typesArticles = [
+  { id: 1, name: "Figurine" },
+  { id: 2, name: "Accessoire Cosplay" },
+  { id: 3, name: "Goodies" }
+];
+
 const articles = [
   {
     id: 1,
@@ -28,7 +34,10 @@ const articles = [
     description: "Figurine collector importée du Japon, 22 cm.",
     price: 149.99,
     stock: 5,
-    prestataireId: 1
+    prestataireId: 1,
+    categoryId: 1,
+    rentable: false,
+    reservable: true
   },
   {
     id: 2,
@@ -36,7 +45,10 @@ const articles = [
     description: "Figurine PVC issue des Carnets de l'Apothicaire.",
     price: 39.90,
     stock: 18,
-    prestataireId: 1
+    prestataireId: 1,
+    categoryId: 1,
+    rentable: false,
+    reservable: true
   },
   {
     id: 3,
@@ -44,9 +56,14 @@ const articles = [
     description: "Figurine articulée avec accessoires et visages interchangeables.",
     price: 64.50,
     stock: 10,
-    prestataireId: 1
+    prestataireId: 1,
+    categoryId: 1,
+    rentable: true,
+    reservable: true
   }
 ];
+
+const reservationsArticles = [];
 
 export {
   stands,
@@ -54,5 +71,7 @@ export {
   restaurants,
   artistes,
   evenements,
-  articles
+  typesArticles,
+  articles,
+  reservationsArticles
 };
