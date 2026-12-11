@@ -30,17 +30,11 @@
           <h3>Détails Restauration</h3>
           <p><strong>ID Restaurant :</strong> {{ afficherStore.detailsActuel.id }}</p>
           <p><strong>Nombre de produits :</strong> {{ afficherStore.detailsActuel.nbProduits }}</p>
-<<<<<<< Updated upstream
-          <p><strong>Allergènes :</strong> {{ afficherStore.detailsActuel.allergenes }}</p>
-=======
->>>>>>> Stashed changes
           <img
             v-if="afficherStore.detailsActuel.allergenes"
             :src="afficherStore.detailsActuel.allergenes"
             alt="Liste des allergènes"
           />
-<<<<<<< Updated upstream
-=======
         </div>
 
         <div v-if="afficherStore.standActuel.type === 'artiste' && afficherStore.detailsActuel">
@@ -55,7 +49,6 @@
           <p><strong>ID Événement :</strong> {{ afficherStore.detailsActuel.id }}</p>
           <p><strong>Catégorie :</strong> {{ afficherStore.detailsActuel.categorie }}</p>
           <p><strong>Emploi du temps :</strong> {{ afficherStore.detailsActuel.emploiDuTemps }}</p>
->>>>>>> Stashed changes
         </div>
 
         <button @click="activerEdition" type="button">Modifier</button>

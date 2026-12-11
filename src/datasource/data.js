@@ -13,12 +13,6 @@ let restaurants = [
   { idstand: 2, id: 1, nbProduits: 12, allergenes: "/images/allergenes-ramen.png" }
 ];
 
-<<<<<<< Updated upstream
-export {
-  stands,
-  boutiques,
-  restaurants
-=======
 let artistes = [
   { idstand: 3, id: 1, specialite: "Illustration Manga", activites: "Démos live, cours de dessin, dédicaces" }
 ];
@@ -61,5 +55,4 @@ export {
   artistes,
   evenements,
   articles
->>>>>>> Stashed changes
 };

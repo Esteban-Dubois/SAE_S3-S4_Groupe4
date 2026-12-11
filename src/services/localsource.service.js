@@ -1,8 +1,4 @@
-<<<<<<< Updated upstream
-import { stands, boutiques, restaurants } from '@/datasource/data.js'
-=======
 import { stands, boutiques, restaurants, artistes, evenements, articles } from '@/datasource/data.js'
->>>>>>> Stashed changes
 
 function creerStand(nom, type, desc) {
   const id = trouverDernierID(stands)
@@ -164,8 +160,6 @@ function modifierRestaurant(idstand, nbProduits, allergenes) {
   return { error: 0, data: restaurant }
 }
 
-<<<<<<< Updated upstream
-=======
 function modifierArtiste(idstand, specialite, activites) {
   const idNum = Number(idstand)
   const artiste = artistes.find(a => a.idstand === idNum)
@@ -240,7 +234,6 @@ function supprimerArticle(id) {
   return { error: 0, data: true };
 }
 
->>>>>>> Stashed changes
 export default {
   creerStand,
   creerBoutique,
@@ -252,9 +245,6 @@ export default {
   getStandById,
   modifierStand,
   modifierBoutique,
-<<<<<<< Updated upstream
-  modifierRestaurant
-=======
   modifierRestaurant,
   modifierArtiste,
   modifierEvenement,
@@ -263,5 +253,4 @@ export default {
   creerArticle,
   modifierArticle,
   supprimerArticle,
->>>>>>> Stashed changes
 }
