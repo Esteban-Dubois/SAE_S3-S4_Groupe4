@@ -1,6 +1,9 @@
 <template>
   <div>
-    <button @click="router.push({ name: 'liste_stands' })" type="button">
+    <button v-if="route.query.depuis === 'map'" @click="revenirALaCarte" type="button">
+      Retour à la carte
+    </button>
+    <button v-else @click="router.push({ name: 'liste_stands' })" type="button">
       Retour à la liste
     </button>
 
@@ -90,6 +93,10 @@ const allergenes = ref('')
 onMounted(() => {
   afficherStore.getStandById(route.params.id)
 })
+
+function revenirALaCarte() {
+  router.push({ name: 'map', query: { zone: route.query.zone } })
+}
 
 function activerEdition() {
   nom.value = afficherStore.standActuel.nom
